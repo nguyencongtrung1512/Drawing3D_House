@@ -34,6 +34,48 @@
   .note ol { margin:0; padding-left:20px; line-height:1.6; font-size:14px; }
   .sub-h { margin:24px 0 8px; font-size:16px; }
   .small { font-size:13px; color:var(--mute); }
+  .zoom-open { display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; border-radius:12px; }
+  .zoom-open:focus-visible { outline:3px solid #005fcc; outline-offset:3px; }
+  .zoom-open img { display:block; }
+  dialog#zoom {
+    width: min(96vw, 1480px);
+    height: min(94vh, 980px);
+    max-width: 96vw;
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #111827;
+    color: #fff;
+  }
+  dialog#zoom[open] { display:flex; flex-direction:column; }
+  dialog#zoom:modal { overscroll-behavior: contain; }
+  dialog#zoom::backdrop {
+    background: rgba(0,0,0,.72);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .zoom-bar {
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:10px 12px; background:#0b1220; border-bottom:1px solid #243044;
+  }
+  .zoom-bar h1 { margin:0; font-size:15px; font-weight:600; flex:1; min-width:140px; }
+  .zoom-bar button {
+    border:1px solid #3b4a63; background:#1f2937; color:#fff;
+    min-width:40px; height:36px; border-radius:8px; cursor:pointer; font-size:16px;
+  }
+  .zoom-bar .zoom-label { min-width:52px; text-align:center; font-variant-numeric:tabular-nums; font-size:13px; }
+  .zoom-view {
+    flex:1; overflow:auto; background:#0b1220;
+    scroll-axis-lock: none; overscroll-behavior: none;
+  }
+  .zoom-view:focus-visible { outline:3px solid #93c5fd; outline-offset:-3px; }
+  .zoom-view img {
+    display:block; width:auto; max-width:none; height:auto;
+    margin: 16px auto; border:0; border-radius:0; background:transparent;
+    cursor: grab;
+  }
+  .zoom-view.is-drag img { cursor: grabbing; }
 </style>
 </head>
 <body>
@@ -65,28 +107,66 @@
   </section>
 
   <section id="iso">
-    <img src="img/isometric.png" alt="Góc nhìn isometric nhà 3 tầng">
-    <p class="hint">Góc nhìn isometric từ phía trước – bên phải – trên.</p>
+    <button type="button" class="zoom-open" aria-label="Phóng to góc nhìn isometric" data-zoom-src="img/isometric.png" data-zoom-alt="Góc nhìn isometric nhà 3 tầng">
+      <img src="img/isometric.png" alt="Góc nhìn isometric nhà 3 tầng">
+    </button>
+    <p class="hint">Góc nhìn isometric từ phía trước – bên phải – trên. Bấm vào ảnh để phóng to.</p>
   </section>
 
   <section id="pc">
-    <img src="img/phoi_canh_mat_tien.png" alt="Phối cảnh mặt tiền nhà 3 tầng">
-    <p class="hint">Phối cảnh mặt tiền.</p>
+    <button type="button" class="zoom-open" aria-label="Phóng to phối cảnh mặt tiền" data-zoom-src="img/phoi_canh_mat_tien.png" data-zoom-alt="Phối cảnh mặt tiền nhà 3 tầng">
+      <img src="img/phoi_canh_mat_tien.png" alt="Phối cảnh mặt tiền nhà 3 tầng">
+    </button>
+    <p class="hint">Phối cảnh mặt tiền. Bấm vào ảnh để phóng to.</p>
     <div class="grid">
-      <div><img src="img/cat_tang1.png" alt="Phối cảnh cắt tầng 1"><p class="hint">Phối cảnh cắt tầng 1</p></div>
-      <div><img src="img/cat_tang2.png" alt="Phối cảnh cắt tầng 2"><p class="hint">Phối cảnh cắt tầng 2</p></div>
-      <div><img src="img/cat_tang3.png" alt="Phối cảnh cắt tầng 3"><p class="hint">Phối cảnh cắt tầng 3</p></div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to phối cảnh cắt tầng 1" data-zoom-src="img/cat_tang1.png" data-zoom-alt="Phối cảnh cắt tầng 1">
+          <img src="img/cat_tang1.png" alt="Phối cảnh cắt tầng 1">
+        </button>
+        <p class="hint">Phối cảnh cắt tầng 1</p>
+      </div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to phối cảnh cắt tầng 2" data-zoom-src="img/cat_tang2.png" data-zoom-alt="Phối cảnh cắt tầng 2">
+          <img src="img/cat_tang2.png" alt="Phối cảnh cắt tầng 2">
+        </button>
+        <p class="hint">Phối cảnh cắt tầng 2</p>
+      </div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to phối cảnh cắt tầng 3" data-zoom-src="img/cat_tang3.png" data-zoom-alt="Phối cảnh cắt tầng 3">
+          <img src="img/cat_tang3.png" alt="Phối cảnh cắt tầng 3">
+        </button>
+        <p class="hint">Phối cảnh cắt tầng 3</p>
+      </div>
     </div>
   </section>
 
   <section id="mb">
     <div class="grid">
-      <div><img src="img/top_view_tang1.png" alt="Mặt bằng tầng 1"><p class="hint">Tầng 1</p></div>
-      <div><img src="img/top_view_tang2.png" alt="Mặt bằng tầng 2"><p class="hint">Tầng 2</p></div>
-      <div><img src="img/top_view_tang3.png" alt="Mặt bằng tầng 3"><p class="hint">Tầng 3</p></div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to mặt bằng tầng 1" data-zoom-src="img/top_view_tang1.png" data-zoom-alt="Mặt bằng tầng 1">
+          <img src="img/top_view_tang1.png" alt="Mặt bằng tầng 1">
+        </button>
+        <p class="hint">Tầng 1</p>
+      </div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to mặt bằng tầng 2" data-zoom-src="img/top_view_tang2.png" data-zoom-alt="Mặt bằng tầng 2">
+          <img src="img/top_view_tang2.png" alt="Mặt bằng tầng 2">
+        </button>
+        <p class="hint">Tầng 2</p>
+      </div>
+      <div>
+        <button type="button" class="zoom-open" aria-label="Phóng to mặt bằng tầng 3" data-zoom-src="img/top_view_tang3.png" data-zoom-alt="Mặt bằng tầng 3">
+          <img src="img/top_view_tang3.png" alt="Mặt bằng tầng 3">
+        </button>
+        <p class="hint">Tầng 3</p>
+      </div>
     </div>
-    <p class="hint">Mặt tiền (phía đường) nằm bên trái mỗi ảnh mặt bằng.</p>
-    <p class="hint"><a href="img/top_view.png">Mở ảnh mặt bằng tổng hợp</a></p>
+    <p class="hint">Mặt tiền (phía đường) nằm bên trái mỗi ảnh mặt bằng. Bấm vào ảnh để phóng to.</p>
+    <p class="hint">
+      <button type="button" class="zoom-open" aria-label="Phóng to mặt bằng tổng hợp" data-zoom-src="img/top_view.png" data-zoom-alt="Mặt bằng tổng hợp" style="display:inline;width:auto;cursor:pointer;color:var(--acc);text-decoration:underline;font:inherit;">
+        Mở ảnh mặt bằng tổng hợp
+      </button>
+    </p>
   </section>
 
   <section id="dt">
@@ -149,12 +229,114 @@
 
 </main>
 
+<dialog id="zoom" closedby="any" aria-labelledby="zoom-title">
+  <div class="zoom-bar">
+    <h1 id="zoom-title">Xem ảnh phóng to</h1>
+    <button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button>
+    <span class="zoom-label" id="zoom-label">100%</span>
+    <button type="button" id="zoom-in" aria-label="Phóng to">+</button>
+    <button type="button" id="zoom-reset">Vừa khung</button>
+    <form method="dialog">
+      <button type="submit" autofocus>Đóng</button>
+    </form>
+  </div>
+  <div class="zoom-view" id="zoom-view" tabindex="0" role="region" aria-label="Ảnh phóng to, kéo để xem các vùng khác">
+    <img id="zoom-img" alt="">
+  </div>
+</dialog>
+
 <script>
   const tabs = document.querySelectorAll('nav [role="tab"]');
   tabs.forEach(b => b.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-selected', x === b));
     document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
   }));
+
+  const dialog = document.getElementById('zoom');
+  const zoomImg = document.getElementById('zoom-img');
+  const zoomView = document.getElementById('zoom-view');
+  const zoomTitle = document.getElementById('zoom-title');
+  const zoomLabel = document.getElementById('zoom-label');
+  let zoom = 1;
+  let fitWidth = 0;
+
+  function applyZoom() {
+    const width = Math.max(120, Math.round(fitWidth * zoom));
+    zoomImg.style.width = width + 'px';
+    zoomLabel.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function fitImage() {
+    const pad = 32;
+    const maxW = Math.max(200, zoomView.clientWidth - pad);
+    const maxH = Math.max(200, zoomView.clientHeight - pad);
+    const natW = zoomImg.naturalWidth || maxW;
+    const natH = zoomImg.naturalHeight || maxH;
+    fitWidth = Math.min(maxW, maxH * (natW / natH));
+    zoom = 1;
+    if (fitWidth < natW * 0.55) {
+      zoom = Math.min(3, Math.max(1.5, +(Math.min(natW, 980) / fitWidth).toFixed(2)));
+    }
+    applyZoom();
+    zoomView.scrollLeft = 0;
+    zoomView.scrollTop = 0;
+  }
+
+  function openZoom(src, alt) {
+    zoomImg.src = src;
+    zoomImg.alt = alt;
+    zoomTitle.textContent = alt;
+    dialog.showModal();
+    if (zoomImg.complete) fitImage();
+    else zoomImg.onload = fitImage;
+  }
+
+  document.querySelectorAll('.zoom-open').forEach(btn => {
+    btn.addEventListener('click', () => openZoom(btn.dataset.zoomSrc, btn.dataset.zoomAlt));
+  });
+
+  document.getElementById('zoom-in').addEventListener('click', () => {
+    zoom = Math.min(4, +(zoom + 0.25).toFixed(2));
+    applyZoom();
+  });
+  document.getElementById('zoom-out').addEventListener('click', () => {
+    zoom = Math.max(0.5, +(zoom - 0.25).toFixed(2));
+    applyZoom();
+  });
+  document.getElementById('zoom-reset').addEventListener('click', fitImage);
+
+  zoomView.addEventListener('wheel', (e) => {
+    if (!dialog.open) return;
+    e.preventDefault();
+    zoom = Math.min(4, Math.max(0.5, +(zoom + (e.deltaY < 0 ? 0.15 : -0.15)).toFixed(2)));
+    applyZoom();
+  }, { passive: false });
+
+  let drag = null;
+  zoomView.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, left: zoomView.scrollLeft, top: zoomView.scrollTop };
+    zoomView.classList.add('is-drag');
+    zoomView.setPointerCapture(e.pointerId);
+  });
+  zoomView.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    zoomView.scrollLeft = drag.left - (e.clientX - drag.x);
+    zoomView.scrollTop = drag.top - (e.clientY - drag.y);
+  });
+  const endDrag = () => { drag = null; zoomView.classList.remove('is-drag'); };
+  zoomView.addEventListener('pointerup', endDrag);
+  zoomView.addEventListener('pointercancel', endDrag);
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e, dlg) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+  }
 </script>
 </body>
 </html>

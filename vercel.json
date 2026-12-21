@@ -3,8 +3,23 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/house3d/ban_giao/",
+      "destination": "/house3d/preview/",
       "permanent": false
+    },
+    {
+      "source": "/house3d/ban_giao",
+      "destination": "/house3d/preview/",
+      "permanent": true
+    },
+    {
+      "source": "/house3d/ban_giao/",
+      "destination": "/house3d/preview/",
+      "permanent": true
+    },
+    {
+      "source": "/house3d/ban_giao/:path*",
+      "destination": "/house3d/preview/:path*",
+      "permanent": true
     }
   ]
 }

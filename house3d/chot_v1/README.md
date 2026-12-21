@@ -20,14 +20,14 @@
 - `top_view.png`, `top_view_tang1.png`, `top_view_tang2.png`, `top_view_tang3.png`
 - `cat_tang1.png`, `cat_tang2.png`, `cat_tang3.png`
 
-### `chot_v1/ban_giao_truoc_dong_bo/` (sao lưu trang xem thử trước khi đồng bộ)
+### `chot_v1/preview_before_sync/` (sao lưu trang xem thử trước khi đồng bộ)
 
 - `index.html`, `house.glb`, `img/`
 
 ### Kết quả dựng đầy đủ (sau chốt)
 
 - `house3d/output/` — `.blend`, `.glb` và ảnh render mới
-- `house3d/ban_giao/` — trang xem thử: `index.html`, `house.glb`, `img/`
+- `house3d/preview/` — trang xem thử: `index.html`, `house.glb`, `img/`
 
 ## Số đo chính trong `config.yaml`
 
