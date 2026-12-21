@@ -27,3 +27,14 @@ Bỏ render:
 ```
 
 Tổng diện tích sàn 3 tầng: 204,00 m².
+
+## Xem thử trên Vercel
+
+Trang tĩnh nằm tại `house3d/ban_giao/`. Khi import repo trên Vercel:
+
+- Framework Preset: Other
+- Root Directory: `./`
+- Build Command: để trống
+- Output Directory: để trống
+
+Sau khi deploy, mở `/` sẽ chuyển tới trang xem thử.
