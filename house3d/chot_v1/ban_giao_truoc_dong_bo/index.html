@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà 3 tầng có sân thượng – Bản xem thử 3D</title>
+<meta name="claude:search" content="Trang xem thử mô hình 3D nhà 3 tầng có sân thượng, dựng từ bản vẽ tay. Người xem có thể xoay, phóng to mô hình, xem mặt bằng từng tầng, bảng diện tích và danh sách điểm cần xác nhận. Gọi là bản vẽ 3D nhà phố, mô hình kiến trúc, bản xem trước thiết kế.">
+<link rel="icon" href="data:,">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root { --ink:#1d2330; --mute:#6b7280; --line:#e5e7eb; --bg:#f6f7f9; --acc:#9a4f1c; --warn:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 24px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--mute); font-size:14px; }
+  nav { display:flex; gap:6px; padding:12px 24px; flex-wrap:wrap; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:2; }
+  nav button { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  nav button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { padding:20px 24px 40px; max-width:1200px; margin:0 auto; }
+  section { display:none; }
+  section.on { display:block; }
+  model-viewer { width:100%; height:70vh; min-height:420px; background:#eef0f3; border-radius:12px; }
+  .hint { font-size:13px; color:var(--mute); margin:10px 0 0; }
+  img { width:100%; height:auto; border-radius:12px; background:#fff; border:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; font-size:14px; }
+  th, td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:#f1f3f6; font-weight:600; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.sub td { font-weight:600; background:#fafbfc; }
+  .note { background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:14px 18px; }
+  .note h3 { margin:0 0 8px; color:var(--warn); font-size:16px; }
+  .note ol { margin:0; padding-left:20px; line-height:1.6; font-size:14px; }
+  .sub-h { margin:24px 0 8px; font-size:16px; }
+  .small { font-size:13px; color:var(--mute); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Nhà 3 tầng có sân thượng – Bản xem thử 3D</h1>
+  <p>Bản nháp dựng từ bản vẽ tay. Số đo và vị trí cửa còn cần xác nhận trước khi thi công.</p>
+</header>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t3d">Mô hình 3D</button>
+  <button role="tab" aria-selected="false" data-tab="iso">Góc nhìn tổng thể</button>
+  <button role="tab" aria-selected="false" data-tab="mb">Mặt bằng</button>
+  <button role="tab" aria-selected="false" data-tab="dt">Diện tích</button>
+  <button role="tab" aria-selected="false" data-tab="xn">Cần xác nhận</button>
+</nav>
+
+<main>
+
+  <section id="t3d" class="on">
+    <model-viewer src="house.glb" alt="Mô hình 3D nhà 3 tầng"
+      camera-controls touch-action="pan-y" interaction-prompt="none"
+      camera-orbit="45deg 60deg auto" field-of-view="30deg"
+      shadow-intensity="0.8" exposure="1" environment-image="neutral">
+    </model-viewer>
+    <p class="hint">Kéo chuột để xoay, cuộn để phóng to, giữ Shift + kéo để di chuyển. Trên điện thoại: vuốt để xoay, chụm để phóng to.</p>
+  </section>
+
+  <section id="iso">
+    <img src="img/isometric.png" alt="Góc nhìn isometric nhà 3 tầng">
+    <p class="hint">Góc nhìn isometric từ phía trước – bên phải – trên.</p>
+  </section>
+
+  <section id="mb">
+    <div class="grid">
+      <div><img src="img/top_view_tang1.png" alt="Mặt bằng tầng 1"><p class="hint">Tầng 1</p></div>
+      <div><img src="img/top_view_tang2.png" alt="Mặt bằng tầng 2"><p class="hint">Tầng 2</p></div>
+      <div><img src="img/top_view_tang3.png" alt="Mặt bằng tầng 3"><p class="hint">Tầng 3</p></div>
+    </div>
+    <p class="hint">Mặt tiền (phía đường) nằm bên trái mỗi ảnh mặt bằng.</p>
+    <p class="hint"><a href="img/top_view.png">Mở ảnh mặt bằng tổng hợp</a></p>
+  </section>
+
+  <section id="dt">
+    <table>
+      <thead><tr><th>Khu vực</th><th class="n">Diện tích (m²)</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr class="sub"><td colspan="3">Tầng 1</td></tr>
+        <tr><td>PK (phòng khách)</td><td class="n">20,00</td><td>trong nhà</td></tr>
+        <tr><td>Bếp</td><td class="n">24,25</td><td>trong nhà</td></tr>
+        <tr><td>WC</td><td class="n">3,75</td><td>trong nhà</td></tr>
+        <tr><td>Cầu thang</td><td class="n">6,00</td><td>thang</td></tr>
+        <tr><td>Gara / sân trước</td><td class="n">29,33</td><td>sân, không tính vào sàn</td></tr>
+        <tr><td>Sân sau</td><td class="n">13,50</td><td>sân, không tính vào sàn</td></tr>
+        <tr class="sub"><td>Tổng sàn tầng 1</td><td class="n">54,00</td><td></td></tr>
+        <tr class="sub"><td colspan="3">Tầng 2</td></tr>
+        <tr><td>PN1</td><td class="n">25,00</td><td>trong nhà</td></tr>
+        <tr><td>P.SHC (phòng sinh hoạt chung)</td><td class="n">16,00</td><td>trong nhà</td></tr>
+        <tr><td>PN2</td><td class="n">17,50</td><td>trong nhà</td></tr>
+        <tr><td>WC</td><td class="n">3,00</td><td>vị trí ước lượng</td></tr>
+        <tr><td>Cầu thang</td><td class="n">6,00</td><td>thang</td></tr>
+        <tr><td>Ban công</td><td class="n">7,50</td><td>ngoài trời</td></tr>
+        <tr class="sub"><td>Tổng sàn tầng 2</td><td class="n">75,00</td><td></td></tr>
+        <tr class="sub"><td colspan="3">Tầng 3</td></tr>
+        <tr><td>PNd</td><td class="n">20,50</td><td>trong nhà</td></tr>
+        <tr><td>PT (phòng thờ)</td><td class="n">4,00</td><td>trong nhà</td></tr>
+        <tr><td>Kho</td><td class="n">3,00</td><td>trong nhà</td></tr>
+        <tr><td>Giặt</td><td class="n">2,40</td><td>trong nhà</td></tr>
+        <tr><td>Sảnh</td><td class="n">9,00</td><td>không có mái (giả định)</td></tr>
+        <tr><td>Cầu thang</td><td class="n">6,00</td><td>thang</td></tr>
+        <tr><td>Sân thượng</td><td class="n">30,10</td><td>ngoài trời</td></tr>
+        <tr class="sub"><td>Tổng sàn tầng 3</td><td class="n">75,00</td><td></td></tr>
+        <tr class="sub"><td>TỔNG DIỆN TÍCH SÀN 3 TẦNG</td><td class="n">204,00</td><td>đo theo mép ngoài và tim tường</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Diện tích tính theo số đo trong file cấu hình. Sân và ngoài trời không tính vào tổng sàn trong nhà.</p>
+  </section>
+
+  <section id="xn">
+    <div class="note">
+      <h3>Các điểm cần xác nhận trước khi thi công</h3>
+      <ol>
+        <li><strong>Tầng 2 và 3 đua ra ngoài tầng 1</strong>, khoảng 2,5 m phía trước và 2 m phía sau. Cần kiểm tra kết cấu đỡ.</li>
+        <li><strong>Cầu thang chiếu tới quá thấp</strong>, khoảng 0,26 m (nên từ 0,8 m trở lên). Cần đo lại vùng thang.</li>
+        <li><strong>Sân trước</strong> có hai cạnh lệch nhau 0,17 m, mô hình dựng thành hình thang.</li>
+        <li><strong>Ban công 1,5 m</strong> đặt ở mặt tiền tầng 2 (bản vẽ ghi "BC").</li>
+        <li><strong>WC tầng 2</strong> không có trên bản vẽ, đặt tạm ở ô 2 × 1,5 m.</li>
+        <li><strong>Sảnh tầng 3</strong> để không có mái theo mô tả, bản vẽ không ghi.</li>
+        <li><strong>Kho tầng 3</strong> bản vẽ ghi 1,5 m, mô hình dùng 1,5 m.</li>
+        <li><strong>Cửa đi, cửa sổ, tường rào, bậc thềm</strong> là vị trí ước lượng, chưa có trên bản vẽ.</li>
+        <li><strong>Chiều cao tầng 3,3 m</strong>, độ dày tường 0,2 m ngoài và 0,1 m trong, là giả định.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('nav [role="tab"]');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('main section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  }));
+</script>
+</body>
+</html>

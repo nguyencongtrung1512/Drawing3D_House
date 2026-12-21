@@ -1,0 +1,65 @@
+# ============================================================
+# SỐ ĐO NHÀ - đơn vị: MÉT. Sửa file này rồi chạy lại build.py
+# Trục X: trái -> phải (nhìn từ ngoài đường vào)
+# Trục Y: từ mặt đường (sân trước) -> phía sau nhà
+# Gốc (0,0): góc trái, sát đường, tầng 1
+# Ký hiệu:  [BV] = đọc từ bản vẽ   [GĐ] = giả định, CẦN XÁC NHẬN
+# ============================================================
+
+chieu_rong: 5.0              # [BV] cả 3 tầng
+
+gia_dinh:                    # [GĐ] toàn bộ mục này cần xác nhận
+  cao_tang: 3.3
+  day_tuong_ngoai: 0.2
+  day_tuong_trong: 0.1
+  day_san: 0.12
+  cao_lan_can: 1.1           # lan can ban công / sân thượng
+  nen_cao: 0.3               # nền nhà cao hơn sân (2 cấp bậc thềm)
+  cao_tuong_rao: 1.2         # tường rào sân trước, sân sau
+  cua_di: {rong: 0.9, cao: 2.1}
+  cua_so: {rong: 1.2, cao: 1.4, be_cua: 0.9}
+
+tang1:
+  san_truoc_trai: 5.95       # [BV] sâu sân trước (gara), cạnh trái
+  san_truoc_phai: 5.78       # [BV] cạnh phải (lệch 0.17 -> mép đường hơi xiên)
+  phong_khach: 4.0           # [BV]
+  bep: 6.5                   # [BV] bếp kết thúc ở tường sau nhà
+  san_sau: 3.0               # [BV]
+  tong_nha_ghi: 10.5         # [BV] = phong_khach + bep (dùng để kiểm tra)
+  wc_sau: 2.5                # [BV] WC bắt đầu từ cuối cầu thang, nhô ra sân sau
+  wc_rong: 1.5               # [GĐ] đo tỷ lệ trên hình
+  bac_them: {rong: 2.0, sau: 0.85}   # [BV] rộng 2m, 2 cấp bo góc; [GĐ] độ sâu đo tỷ lệ trên hình
+  o_canh_thang: {rong: 0.8, sau: 0.55}   # [BV] ô nhỏ sát chân thang, không ghi tên -> dựng thành tủ thấp
+  ke_bep_sau: 0.8            # [GĐ] bề rộng kệ bếp dọc tường trái
+
+tang2:
+  ban_cong: 1.5              # [BV] "BC" ở mặt tiền
+  pn1: 5.0                   # [BV]
+  p_shc: 3.5                 # [BV] (cạnh trái)
+  pn2: 5.0                   # [BV] (cạnh trái)
+  pn2_canh_phai_ghi: 3.5     # [BV] dùng để kiểm tra
+  cua_pn2_tam: 3.3           # [BV] nét đậm trên vách PN2: tim cửa cách mép trái nhà
+  o_goc: {rong: 2.0, sau: 1.5}       # [BV] ô 2.0 x 1.5 giữa P.SHC và PN2
+  o_goc_la_wc: true          # [GĐ] bản vẽ KHÔNG ghi chữ WC; false = gộp vào PN2
+
+tang3:
+  pt: 2.0                    # [BV] phòng thờ, sâu
+  kho: 1.5                   # [BV] ghi "1,5" (có nét sửa)
+  pnd: 5.0                   # [BV] (cạnh trái; bản vẽ trông giống "PN3")
+  rong_pt_kho: 2.0           # [BV]
+  giat: 2.0                  # [BV] khu giặt trên sân thượng, sâu
+  sanh_co_mai: false         # [GĐ] theo mô tả: khu giữa không có mái
+
+cau_thang:
+  rong: 1.0                  # [GĐ] đo tỷ lệ trên hình
+  dai_vung: 5.0              # [BV] chiều dài vùng cầu thang theo Y
+  cao_bac: 0.17              # số bậc được làm tròn, chiều cao thực = cao_tang / số bậc
+  mat_bac: 0.28
+  so_bac_dan: 3              # [BV] 3 bậc đi ngang trước khi rẽ
+  dai_bac_dan: 0.7           # [GĐ]
+  dai_chieu_nghi: 1.1        # [GĐ] góc rẽ, chia 2 bậc chéo
+
+chi_tiet:                    # phần minh họa, KHÔNG có trên bản vẽ
+  noi_that: true             # false = nhà trống (vẫn giữ kệ bếp, bếp 2 lò của bản vẽ)
+  xe_o_to: true
+  lan_can_kinh: true         # false = lan can tường đặc
